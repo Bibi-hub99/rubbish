@@ -1,0 +1,30 @@
+//handles token generation for the user dynamically
+const jsonwebtoken = require("jsonwebtoken")
+const path = require("path")
+const fs = require('fs')
+//create a payload for the user login
+//takes a document as an argument and extract id field for unique identification
+
+const privateKey = process.env.PRIVATE_KEY
+
+const createPayload = (user)=>{
+
+    const {_id,accountType} = user
+
+    const expireIn = 1
+
+    const payload = {
+        sub:_id,
+        iat:Date.now(),
+        accType:accountType
+    }
+
+    const token = jsonwebtoken.sign(payload,privateKey,{algorithm:"RS256",expiresIn:'1d'})
+    return {
+        token:`Bearer ${token}`,
+        expIn:expireIn
+    }
+
+}
+
+module.exports = {createPayload}
